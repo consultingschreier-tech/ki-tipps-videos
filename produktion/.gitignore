@@ -1,0 +1,12 @@
+node_modules/
+package*.json
+stimme*.mp3
+stimme*.wav
+sfx.wav
+kontrolle.jpg
+_*
+!_vorlage
+p0.mp4
+p1.mp4
+l.txt
+__pycache__/

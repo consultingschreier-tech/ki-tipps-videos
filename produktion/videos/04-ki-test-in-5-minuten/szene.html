@@ -1,0 +1,52 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Ser;src:url(../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#070B16;font-family:'Inter Display',Inter;color:#fff}
+.bg{position:absolute;inset:0}#dark{background:radial-gradient(760px 760px at 50% 1010px,#1C4FA6 0,#11295c 38%,#070B16 78%)}
+#dark:after,#light:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#ffffff08 0 2px,#0000 2px 90px)}
+#light{background:radial-gradient(900px 900px at 50% 1000px,#fff 0,#DCEBF7 75%)}#light:after{background:repeating-linear-gradient(0deg,#1f6feb14 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#1f6feb14 0 2px,#0000 2px 90px)}
+#cv{position:absolute;inset:0}#st{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 1000px}#w{position:absolute;left:540px;top:1010px;transform-style:preserve-3d}
+.o{position:absolute;transform-style:preserve-3d}.o>div{position:absolute;backface-visibility:visible}.f{overflow:hidden}
+#cap,#hd{z-index:5}#cap{position:absolute;left:50px;right:50px;top:300px;height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.l{display:flex;gap:18px;align-items:baseline;white-space:nowrap;font-size:76px;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+.l span{position:relative;display:inline-block}.b{font-weight:800}.s{font-family:Ser;font-weight:400;font-size:1.22em;letter-spacing:-.01em;line-height:.9}.big{font-size:112px}.or{color:var(--o)}
+.l u{position:absolute;left:0;bottom:-4px;height:8px;border-radius:4px;background:#FF7A3D;text-decoration:none}
+#hd{position:absolute;left:0;right:0;top:1540px;text-align:center;font-size:36px;font-weight:600;opacity:.62}
+.doc{padding:46px 48px;color:#13233B;font-size:38px;line-height:1.36;font-weight:500}.doc b{font-weight:800}.doc mark{color:inherit;border-radius:8px;padding:0 6px}
+.lab{font-size:28px;font-weight:700;color:#5C6E86;margin-bottom:14px}</style>
+<div class=bg id=dark></div><div class=bg id=light></div><canvas id=cv width=1080 height=1920></canvas><div id=st><div id=w></div></div><div id=cap></div><div id=hd>@ki.tipps_tricks</div>
+<script src=../../engine/lib3.js></script><script>
+const NM=['ChatGPT','Claude','Gemini'],KC=['w','o','b'];
+const ap=NM.map((n,i)=>tile(n,KC[i],600,190,104,56,52));
+const op=[['„X ist besser!“','w',430],['„Nein, Y!“','y',330],['„Z gewinnt!“','r',380],['„Alles Mist!“','n',390],['Platz 1!','g',300],['Top 10 KIs','b',340]].map(q=>tile(q[0],q[1],q[2],120,52,38,28));
+const clk=box(330,330,165,60,'#fff','#8EA6C2','<svg width=330 height=330><circle cx=165 cy=165 r=138 fill="none" stroke="#10233A" stroke-width=16 /><path d="M165 165L165 47A118 118 0 0 1 224 62.8Z" fill="#FF7A3D"/><path id=h1 d="M165 165V66" stroke="#10233A" stroke-width=14 stroke-linecap=round /></svg>'),five=tile('5 Min.','o',300,130,78,38,38);
+const N=['1','2','3'].map((x,i)=>tile(x,'o',210,210,150));
+const card=(t,s)=>`<div class=doc style="padding:44px 48px"><div class=lab>${s}</div><div style="font-size:62px;line-height:1.08;font-weight:800;letter-spacing:-.02em">${t}</div></div>`;
+const tk=[['Reise planen','Privat'],['Angebot an Kunden schreiben','Deine Aufgabe'],['Protokoll kürzen','Büro']].map(q=>box(640,280,46,38,'#fff','#A9BACD',card(...q)));
+const pc=[0,1,2,3].map(()=>box(560,170,44,30,'linear-gradient(160deg,#FF9A66,#FF7A3D)','#B84A18',`${hl}<div style="position:relative;padding:0 40px;height:170px;display:flex;align-items:center;color:#1B0D05;font-weight:800;font-size:50px;line-height:1.1">„Schreib ein Angebot für …“</div>`));
+const wn=NM.map((n,i)=>box(780,210,46,36,FC.n[0],FC.n[1],`<div style="height:210px;padding:26px 40px;color:#fff;font-weight:800;font-size:52px;display:flex;flex-direction:column;justify-content:space-between">${n}<div class=pb style="height:62px;border-radius:20px;background:#FF7A3D;color:#1B0D05;font-size:34px;line-height:62px;padding:0 24px;transform-origin:0 50%">Schreib ein Angebot für …</div></div>`));
+const PT=[[3,2,3],[2,3,1],[1,3,2]],RW=['Fakten','Dein Stil','Nacharbeit'];
+const bd=box(860,590,54,44,'#fff','#A9BACD',`<div style="padding:44px 46px;color:#13233B"><div style="display:grid;grid-template-columns:266px 1fr 1fr 1fr;align-items:center;font-weight:800;font-size:44px;row-gap:26px;text-align:center"><span style="text-align:left;font-size:30px;color:#5C6E86">Beispiel</span><span>KI 1</span><span>KI 2</span><span>KI 3</span>${RW.map((r,i)=>`<span class="rw r${i}" style="text-align:left;font-size:42px;height:112px;line-height:112px">${r}</span>${PT[i].map(p=>`<span class="rw r${i}" style="height:112px;display:flex;gap:7px;align-items:center;justify-content:center">${[0,1,2].map(k=>`<i class="d${i}" data-k=${k} data-on=${k<p?1:0} style="width:42px;height:42px;border-radius:21px;background:#DCE6F0;display:inline-block"></i>`).join('')}</span>`).join('')}`).join('')}</div></div>`);
+const fam=tile('Die bekannteste','y',620,170,72,50,44),slot=box(700,300,50,44,'#fff','#A9BACD',card('Angebot an Kunden schreiben','Deine Aufgabe')),ok=tile(CH,'g',190,190,80,95,42);
+const sv=box(880,560,56,46,'#10233A','#050B18','<div style="padding:52px 56px;color:#fff;font-weight:800;letter-spacing:-.02em"><div style="font-size:46px;color:#FF8A50;margin-bottom:30px">KI-Test in 5 Minuten</div>'+['Echte Aufgabe nehmen','Gleicher Prompt für alle','Punkte vergeben'].map((x,i)=>`<div style="display:flex;gap:28px;align-items:center;font-size:58px;margin-bottom:28px"><b style="width:78px;height:78px;border-radius:24px;background:#FF7A3D;color:#1B0D05;text-align:center;line-height:78px;flex:none">${i+1}</b>${x}</div>`).join('')+'</div>'),bm=BM();
+function init(d){D=d;T=d.T;W=d.W;caps([[0,['b+big b+big','n b+big']],[1,['n b n','s+big+or']],[2,['b n s+or']],[2,['n','b+big+U b+big'],3],[3,['n b'],0],[3,['n n s+big+or','b+big+U'],2],[3,['n n b'],6],[4,['n b'],0],[4,['n s+or b','n b+big+U b+big'],2],[5,['n b'],0],[5,['n','s+big+or'],2],[6,['n n b+big+U']],[7,['n n s+or b+big']],[8,['n n n n','b+big+U']],[9,['n b b n','s+or n b+big']],[10,['n n n','n n n b','s+big+or'],0],[11,['b n n b'],0],[11,['n n n s+or','n n b+U'],4]]);}
+function seek(t){frame(t,[[T[3][0],T[5][0]],[T[11][0],99]]);
+ // Drei KIs
+ {const e1=io(P(t,T[1][0]-.3,.5)),bk=t>T[2][0]-.3?io(P(t,T[2][0]-.25,.4)):0;ap.forEach((e,i)=>{const n=[g(0,0),g(0,1),g(0,3)][i],pu=t>n?Math.exp(-(t-n)*5)*Math.sin((t-n)*16)*.16:0;let s=(1+pu)*mix(1,.62,e1)*(1-bk);put(e,(i-1)*34,mix(-190+i*240,-90+i*150,e1)+Math.sin(t*2+i)*8,mix(0,-60,e1)+pu*400,5,-14+sw*9+pu*60,(i-1)*-2.5,s)})}
+ op.forEach((e,i)=>{const a=g(1,1)-.2+i*.07,p=back(P(t,a,.4)),b=T[2][0]-.28,u=Math.max(0,t-b-i*.02),A=(i*60+25)*Math.PI/180,r=370+u*1500;put(e,Math.cos(A)*r*.86,40+Math.sin(A)*r+u*u*600,140,u*300,-8+sw*10+u*260,(i%2?1:-1)*(7+u*200),p*.92*(1-P(u,.35,.25)))});
+ {const p=back(P(t,T[2][0]+.02,.6)),q=io(P(t,T[3][0]-.35,.4));put(clk,0,20,60,6,-14+sw*12+(1-p)*-220,0,p*1.15*(1-q));el(clk,'#h1').setAttribute('transform',`rotate(${30*Math.min(1,P(t,T[2][0]+.2,1.6))} 165 165)`);put(five,190,235,160,0,-10+sw*9,-6,back(P(t,g(2,4)-.1,.45))*(1-q))}
+ // Schrittzahlen
+ N.forEach((e,i)=>{const k=3+i,E=[T[4][0],T[5][0],T[9][0]][i],p=back(P(t,T[k][0]-.12,.55)),m=io(P(t,g(k,2)-.12,.5)),q=io(P(t,E-.35,.35));put(e,mix(0,-350,m),mix(20,-345,m),mix(120,130,m),6,-14+sw*10+(1-p)*-240,mix(-6,-8,m),mix(1.4,.56,m)*p*(1-q))});
+ // 1: echte Aufgabe
+ tk.forEach((e,i)=>{const p=back(P(t,g(3,2)-.05+i*.09,.55)),f=io(P(t,g(3,4)-.15,.5)),q=io(P(t,T[4][0]-.38,.4)),m=i==1;let X=(i-1)*(m?0:mix(60,190,f)),Y=mix((i-1)*215+60,m?40:(i-1)*330+50,f),Z=m?mix(40,220,f):mix(0,-260,f);put(e,X+(1-p)*(i%2?-600:600),Y,Z,6,-12+sw*7,m?-2:(i-1)*4,p*mix(.82,m?1.08:.74,f)*(1-q));el(e,'.doc').parentNode.style.opacity=1;e.lastChild.style.background=m&&f>.5?'#FFF3EA':'#fff'});
+ // 2: gleicher Prompt in alle drei
+ {const q=io(P(t,T[5][0]-.4,.4));wn.forEach((e,i)=>{const p=back(P(t,g(4,2)-.05+i*.08,.5)),h=g(4,5)-.1+i*.16,hit=t>h+.4?Math.exp(-(t-h-.4)*7)*Math.sin((t-h-.4)*30)*14:0;put(e,20,-95+i*228+hit,0,6,-10+sw*7+(1-p)*90,-1.5,p*(1-q));el(e,'.pb').style.opacity=t>h+.36?1:0;
+   const u=io(P(t,h,.42)),a=back(P(t,g(4,3)-.15,.5));put(pc[i],mix(0,-70,u),mix(-310,-45+i*228,u),mix(200,60,u),4,-10+sw*8,mix(-3,-1.5,u),a*mix(1,.62,u)*(t<h+.38?1:0))});put(pc[3],0,0,0,0,0,0,0)}
+ // 3: Punkte
+ {const p=back(P(t,g(5,2)-.1,.6)),q=io(P(t,T[9][0]-.35,.4));put(bd,0,95,0,6,-10+sw*7+(1-p)*130,-1.5,p*(1-q));[6,7,8].forEach((k,r)=>{const a=T[k][0];bd.querySelectorAll('.r'+r).forEach(x=>x.style.opacity=.28+.72*P(t,a-.1,.25));const ds=bd.querySelectorAll('.d'+r);ds.forEach((x,j)=>{const on=x.dataset.on=='1',v=P(t,a+.18+j*.055,.18);x.style.background=on&&v>0?'#FF7A3D':'#DCE6F0';x.style.transform=`scale(${on?1+.5*Math.sin(Math.PI*v):1})`})})}
+ // passt statt bekannt
+ {const p=back(P(t,T[9][0]-.02,.55)),h=g(9,4)+.02,u=Math.max(0,t-h-.35);put(fam,u*260,-20+u*u*1500-u*260,120,u*160,-12+sw*9+(1-p)*200,-3+u*130,p*(1-P(u,.75,.2))*1.12)}
+ {const p=back(P(t,T[10][0]-.12,.55)),dk=io(P(t,g(10,7)-.38,.42)),q=io(P(t,T[11][0]-.28,.32)),k=t>g(10,7)?Math.exp(-(t-g(10,7))*7)*Math.sin((t-g(10,7))*34)*16:0;put(slot,0,180+k,0,6,-11+sw*7,-2,p*(1-q)*1.05);
+  const b0=back(P(t,T[0][0]-1,.5)),b=back(P(t,T[10][0]+.15,.55));put(bot,mix(-330,-160,dk),mix(-330,-78+k,dk),mix(0,110,dk),6,-14+sw*9+360*dk,-3,b*.66*(1-q));put(ok,300,-10+k,170,0,sw*14+(1-out(P(t,g(10,7)+.05,.5)))*-400,8,back(P(t,g(10,7)+.05,.45))*(1-q))}
+ {const p=back(P(t,T[11][0]+.08,.65)),e=P(t,g(11,3)+.05,.5);put(sv,0,50,0,7+(1-p)*60,-11+sw*7,-2,p);put(bm,345,-320-(1-out(e))*300,95,0,-11+sw*10,-2,back(e))}
+}
+</script>

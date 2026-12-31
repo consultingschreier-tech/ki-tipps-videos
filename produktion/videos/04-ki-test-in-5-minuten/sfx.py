@@ -1,0 +1,13 @@
+for i in(1,2,3,4,5,9,10,11):add(whoosh(),T[i][0]-.35,.2)
+for x in(g(0,0),g(0,1),g(0,3)):add(thud(),x,.18);add(pop(560),x,.14)
+for k in range(6):add(pop(420+k*50),g(1,1)-.15+k*.07,.12)
+for k in range(5):add(tick(),T[2][0]+.25+k*.25,.1)
+add(pop(900),g(2,4),.18)
+for i in(3,4,5):add(pop(620),T[i][0],.2)
+for k in range(3):add(pop(480+k*60),g(3,2)+k*.09,.13)
+add(pop(880),g(3,4),.17)
+for k in range(3):add(whoosh(.3),g(4,5)-.1+k*.16,.1);add(thud(),g(4,5)+.3+k*.16,.18)
+add(pop(520),g(5,2),.16)
+for q in(6,7,8):
+    for k in range(6):add(pop(600+k*70,.08),T[q][0]+.2+k*.07,.09)
+add(thud(),g(9,4)+.35,.28);add(thud(),g(10,7),.25);add(pop(880,.25),g(10,7)+.1,.2);add(pop(1320,.3),g(10,7)+.2,.17);add(pop(900,.2),g(11,3)+.1,.2)
