@@ -17,12 +17,18 @@ Alle Befehle im Ordner `produktion/`. Zuerst `./setup.sh`.
 4. `szene.html` aus `videos/_vorlage/` kopieren und bauen. Vorbilder: 04, 05, 06. Unbedingt zuerst lesen.
 5. `sfx.py`: nur Aufrufe wie `add(whoosh(),T[1][0]-.35,.2)`, `add(pop(620),g(2,1),.18)`, `add(thud(),g(3,0),.25)`. Vorbilder: 04 bis 06.
 6. `python3 engine/render.py videos/NN-kurzname still 0.5 2 4 ...` (jeder Satz mindestens einmal, auch Übergänge), `kontrolle.jpg` ansehen, Fehler beheben.
-7. `./bau.sh videos/NN-kurzname ../KI-Short-NN-Kurzname.mp4`, danach Stichprobe aus dem fertigen Video ansehen.
+7. `./bau.sh videos/NN-kurzname ../KI-Short-NN-Kurzname.mp4`, danach Stichprobe aus beiden fertigen Videos ansehen.
+
+## Kanalname: immer zwei Fassungen
+- Instagram und TikTok heißen `@ki.tipps_tricks`, YouTube heißt `@ki.tippsundtricks`.
+- In `szene.html` immer `@ki.tipps_tricks` schreiben. `bau.sh` erzeugt automatisch zusätzlich `...-YouTube.mp4` mit dem YouTube-Namen.
+- In Metricool deshalb zwei Posts je Video: einer für Instagram und TikTok, einer für YouTube mit der YouTube-Fassung.
+- Den Kanalnamen nicht sprechen lassen und nicht in Beschreibungen schreiben, die für beide Fassungen gelten.
 
 ## Bildsprache
 - 1080x1920, 30 fps. Dunkelblauer Grund, einzelne helle Abschnitte über `frame(t,[[von,bis]])`, Blau, Orange, Weiß, Grün/Rot nur für richtig/falsch.
 - Pro Satz eine starke 3D-Bildidee, die genau beim passenden Wort erscheint (`g(satz,wort)`). Alle 1,5 bis 3 Sekunden passiert etwas Neues.
-- KI-Kachel `bot` als wiederkehrende Figur, Handle `@ki.tipps_tricks` unten.
+- KI-Kachel `bot` als wiederkehrende Figur, Kanalname unten (siehe „Kanalname“).
 - Wichtige Teile zwischen y=250 und y=1500 halten (darunter liegen die Bedienelemente der Apps).
 - Keine Logos, Figuren oder nachgebauten Oberflächen fremder Marken. Markennamen nur als Text.
 

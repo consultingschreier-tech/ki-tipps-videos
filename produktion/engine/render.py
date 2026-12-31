@@ -5,6 +5,11 @@ V=pathlib.Path(sys.argv[1]).resolve();d=json.load(open(V/'zeiten.json'));m=sys.a
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});err=[];g.on('pageerror',lambda e:err.append(str(e)))
     g.goto((V/'szene.html').as_uri());g.evaluate('d=>init(d)',d);g.wait_for_timeout(600);g.evaluate('document.fonts.ready');g.evaluate('d=>init(d)',d)
+    H=os.environ.get('HANDLE')
+    if H:
+        n=g.evaluate('''h=>{let n=0;const w=document.createTreeWalker(document.body,4),L=[];while(w.nextNode())if(w.currentNode.data.includes('@ki.tipps_tricks')&&!/SCRIPT|STYLE/.test(w.currentNode.parentNode.tagName))L.push(w.currentNode);
+          for(const x of L){const s=document.createElement('span');const r=document.createRange();r.selectNodeContents(x);const o=r.getBoundingClientRect().width;s.style.whiteSpace='nowrap';s.textContent=x.data.replace('@ki.tipps_tricks',h);const hd=x.parentNode.id=='hd';if(!hd)s.style.fontSize=(100*16.4/18.6)+'%';x.replaceWith(s);n++}return n}''',H)
+        assert n>0,'Kanalname nicht gefunden'
     if m=='still':
         fs=[]
         for i,t in enumerate(map(float,sys.argv[3:])):
