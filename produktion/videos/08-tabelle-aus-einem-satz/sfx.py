@@ -1,0 +1,17 @@
+for i in(3,4,5,6,7,8,9,10):add(whoosh(),T[i][0]-.35,.2)
+
+for c in range(2):
+    for i in range(4):add(tick(),.1+i*.16+c*1.1,.2)
+typ(T[1][0],T[1][1],56)
+for n,k in enumerate((6,8,10)):add(pop(520+n*120),g(1,k),.17)
+add(pop(980,.2),g(2,2),.2);add(whoosh(.6),g(2,2)+.3,.18)
+for k in range(8):add(pop(380+k*55,.07),g(3,1)+.35+k*.11,.13)
+add(pop(860),g(3,9),.18);add(pop(620),g(4,2),.18);add(thud(),g(4,7)+.2,.25);add(pop(880,.2),g(4,7),.18)
+add(tick(),g(5,4)+.25,.2);add(pop(900),g(5,4)+.27,.15);add(pop(1100,.2),g(5,4)+.47,.14)
+for k in range(6):add(pop(420+k*80,.09),g(6,7)-.15+k*.08,.14)
+add(pop(560),T[7][0]+.05,.16);add(thud(),g(7,7)+.27,.28)
+add(thud(),g(8,1),.24)
+for k in range(4):add(tick(),g(8,2)+.2+k*.33,.16)
+add(pop(960,.25),g(8,7)-.05,.19);add(pop(300,.2),g(9,6),.2);add(thud(),g(9,6)+.35,.25)
+for k in range(3):add(pop(540+k*90),g(10,1)+k*.25,.15)
+add(pop(940,.2),g(10,5),.18)

@@ -1,0 +1,59 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Ser;src:url(../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#070B16;font-family:'Inter Display',Inter;color:#fff}
+.bg{position:absolute;inset:0}#dark{background:radial-gradient(760px 760px at 50% 1010px,#1C4FA6 0,#11295c 38%,#070B16 78%)}
+#dark:after,#light:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#ffffff08 0 2px,#0000 2px 90px)}
+#light{background:radial-gradient(900px 900px at 50% 1000px,#fff 0,#DCEBF7 75%)}#light:after{background:repeating-linear-gradient(0deg,#1f6feb14 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#1f6feb14 0 2px,#0000 2px 90px)}
+#cv{position:absolute;inset:0}#st{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 1000px}#w{position:absolute;left:540px;top:1010px;transform-style:preserve-3d}
+.o{position:absolute;transform-style:preserve-3d}.o>div{position:absolute;backface-visibility:visible}.f{overflow:hidden}
+#cap,#hd{z-index:5}#cap{position:absolute;left:50px;right:50px;top:300px;height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.l{display:flex;gap:18px;align-items:baseline;white-space:nowrap;font-size:76px;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+.l span{position:relative;display:inline-block}.b{font-weight:800}.s{font-family:Ser;font-weight:400;font-size:1.22em;letter-spacing:-.01em;line-height:.9}.big{font-size:112px}.or{color:var(--o)}
+.l u{position:absolute;left:0;bottom:-4px;height:8px;border-radius:4px;background:#FF7A3D;text-decoration:none}
+#hd{position:absolute;left:0;right:0;top:1540px;text-align:center;font-size:36px;font-weight:600;opacity:.62}
+.doc{padding:46px 48px;color:#13233B;font-size:38px;line-height:1.36;font-weight:500}.doc b{font-weight:800}.doc mark{color:inherit;border-radius:8px;padding:0 6px}
+.lab{font-size:28px;font-weight:700;color:#5C6E86;margin-bottom:14px}</style>
+<div class=bg id=dark></div><div class=bg id=light></div><canvas id=cv width=1080 height=1920></canvas><div id=st><div id=w></div></div><div id=cap></div><div id=hd>@ki.tipps_tricks</div>
+<script src=../../engine/lib3.js></script><script>const EV=t=>{const i=Math.floor(t*30);return D.env[i]||0};
+
+
+const on=(t,a,z,d=.5)=>back(P(t,a-.1,d))*(1-io(P(t,z-.33,.3)));
+const kick=(t,a)=>t>a?Math.exp(-(t-a)*8)*Math.cos((t-a)*20):0;
+const fall=(t,h)=>{const u=Math.max(0,t-h);return[u*u*1500-u*230,u]};
+const ln=(w,c='#D5E0EB',h=22)=>`<i style="display:block;width:${w}%;height:${h}px;border-radius:${h/2}px;background:${c};margin:20px 0"></i>`;
+const AV=c=>`<svg width="100%" height="100%" viewBox="0 0 200 200"><circle cx=100 cy=78 r=38 fill="${c}"/><path d="M30 184a70 58 0 0 1 140 0z" fill="${c}"/></svg>`;
+const KX='<svg width="130" height="130" viewBox="0 0 180 180"><path d="M46 46L134 134M134 46L46 134" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></svg>';
+const typeTo=(e,s,p)=>{const n=Math.round(c(p)*s.length);e.innerHTML=s.slice(0,n)+(p<1?cur:'')};
+
+const paper=box(600,760,40,36,'#fff','#A9BACD','<div style="padding:48px 50px"><div class=lab style="font-size:40px">Prompt, Seite 1 von 4</div>'+[96,88,100,72,94,100,60,90,98,84,100,48].map(w=>ln(w)).join('')+'</div>'),stamp=tile(KX,'r',250,250,120,70,56);
+const ex=tile('Beispiel','o',560,190,118,54,50);
+const env=box(640,430,44,44,'#fff','#A9BACD','<svg width=640 height=430 viewBox="0 0 640 430"><path d="M0 0H640L350 250Q320 274 290 250Z" fill="#E6EEF6" stroke="#B9CADB" stroke-width=6 /><path d="M0 430L240 214M640 430L400 214" stroke="#DCE6F0" stroke-width=6 /></svg>'),du=box(270,270,135,50,'linear-gradient(160deg,#FF9A66,#FF7A3D)','#B84A18',AV('#fff')),duT=tile('Du','n',190,110,74,38,34);
+const lo=tile('locker','y',480,190,118,54,50),pr=tile('professionell','b',780,190,112,54,50),nx=tile(KX,'r',210,210,110,60,50);
+const say=[['Hey!','y',330],['Guten Tag','b',520],['Moin!','g',350],['Servus!','r',420]].map(q=>tile(q[0],q[1],q[2],150,82,'60px 60px 60px 14px',44)),sp=[[-250,-190],[190,-40],[-230,120],[230,280]];
+const MT=(a,b,c1)=>`<div class=doc style="padding:38px 42px;font-size:36px"><div class=lab>${a}</div><b>Moin Jens,</b><br>${b}<br><b>${c1}</b></div>`;
+const m1=box(600,330,40,38,'#fff','#A9BACD',MT('Alte Mail 1','kurz zum Termin: Dienstag passt.','Bis dann!')),m2=box(600,330,40,38,'#fff','#A9BACD',MT('Alte Mail 2','die Teile sind da. Ich komme um neun.','Bis dann!'));
+const chat=box(880,560,54,46,'#10233A','#050B18','<div style="padding:44px 50px;color:#fff"><div style="font-size:34px;font-weight:700;color:#8FA9CB;margin-bottom:22px">Dein Chat mit der KI</div><div style="display:flex;gap:18px;margin-bottom:28px"><b class=ch style="background:#24416B;border-radius:20px;padding:14px 24px;font-size:36px">Mail 1</b><b class=ch style="background:#24416B;border-radius:20px;padding:14px 24px;font-size:36px">Mail 2</b></div><div id=l1 style="font-size:60px;font-weight:800;height:92px;white-space:nowrap;letter-spacing:-.02em"></div><div id=l2 style="font-size:52px;font-weight:700;white-space:nowrap;letter-spacing:-.02em;color:#FFB48E"></div></div>');
+const send=tile('<svg width=90 height=90 viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7" fill=none stroke="#1B0D05" stroke-width=3.4 stroke-linecap=round stroke-linejoin=round /></svg>','o',150,150,80,75,40);
+const look=box(800,600,48,44,'#fff','#A9BACD','<div class=doc style="padding:52px 56px;font-size:50px;line-height:1.42"><div class=lab>Beispiel</div><mark class=mk><b>Moin Jens,</b></mark><br><br><mark class=mk>die Teile sind da. Ich komme um neun.</mark><br><br><mark class=mk><b>Bis dann!</b></mark></div>'),lbs=[['Anrede','o',300],['Satzlänge','b',380],['Gruß','g',250]].map(q=>tile(q[0],q[1],q[2],116,66,36,36)),lp=[[250,-195],[235,95],[210,285]];
+const pv=box(800,480,48,44,'#fff','#A9BACD','<div class=doc style="padding:48px 56px;font-size:54px;line-height:1.75"><div class=lab>Beispiel</div>'+[['Hallo','Frau Muster'],['Telefon','0123 45 67'],['Adresse','Musterweg 1']].map(q=>`<div style="white-space:nowrap">${q[0]} <span style="position:relative;display:inline-block;font-weight:800">${q[1]}<i class=br style="position:absolute;left:-8px;top:12px;bottom:12px;width:0;background:#10233A;border-radius:10px"></i></span></div>`).join('')+'</div>'),sh=tile(CH,'g',190,190,90,60,46);
+const kl=[['Angebote','o',560],['Posts','b',400],['Einladungen','w',680]].map(q=>tile(q[0],q[1],q[2],180,108,52,50));
+const op=[['Mail','b',330],['Angebot','o',480],['Post','g',330]].map(q=>tile(q[0],q[1],q[2],170,96,50,48)),cm=tile('Kommentar','n',560,150,82,50,44);
+function init(d){D=d;T=d.T;W=d.W;caps([[0,['s+big+or b','b+big+U']],[1,['n n b s+or','n b+big+U']],[2,['n n n b','n n s+big+or b']],[3,['n n b+U'],0],[3,['s+big+or n','b+big'],3],[4,['n n','b s+or b+U']],[5,['n n','b s+big+or b'],0],[5,['n n n n','b+big+U'],5],[6,['n n n'],0],[6,['n n','s+big+or b+big+U'],3],[7,['n n b b','s+big+or']],[8,['n n n b'],0],[8,['n s+big+or'],4],[8,['n s+big+or'],6],[8,['n n s+big+or'],8],[9,['b n b b','n s+big+or']],[10,['n b n n'],0],[10,['b+or b','n b+U'],4],[11,['n b n n','n s+big+or']]])}
+function seek(t){frame(t,[[T[5][0],T[8][0]],[T[11][0],99]]);
+ {const h=g(0,2)+.1,[y,u]=fall(t,h+.35),s=1-P(u,.7,.2);put(paper,u*-140,95+y,0,8+u*50,-16+sw*9,-3-u*50,s*mix(1,1.04,P(t,0,1)));put(stamp,150+u*150,40+y*1.05,190,0,-10+sw*9,10+u*70,back(P(t,h-.12,.3))*s)}
+ // KI-Figur
+ {const a=on(t,T[1][0],T[2][0]),k=kick(t,g(1,5)+.35),b=on(t,g(8,1)+.05,T[9][0]);if(t<T[4][0])put(bot,0,90,0,6,-14+sw*10+(1-Math.min(1,a))*-180,0,a*1.15*(1+.07*k));else if(t>T[10][0]-.2){const e=on(t,T[10][0]+.12,g(10,4)+.15);put(bot,0,90,0,6,-14+sw*10+(1-Math.min(1,e))*-240,0,e*1.1)}else put(bot,-335,-235,170,6,14+sw*9,-6,b*.5)}
+ {const m=io(P(t,g(1,5)-.05,.42));put(ex,mix(520,60,m),mix(420,300,m),mix(300,170,m),4,-10+sw*9,mix(16,-4,m),P(t,g(1,4)-.1,.2)*(1-io(P(t,T[2][0]-.33,.3))))}
+ {const p=on(t,T[2][0]+.1,T[3][0]);put(env,-50,120,0,6,-14+sw*9+(1-p)*150,-3,p);const q=on(t,g(2,6),T[3][0],.4);put(du,250,-70,170,0,-8+sw*9,0,q);put(duT,300,110,220,0,-8+sw*9,-6,on(t,g(2,6)+.15,T[3][0],.4))}
+ {const e=T[4][0];put(lo,-150,-60,60,5,-12+sw*9,-5,on(t,g(3,3),e));put(pr,40,180,110,5,-10+sw*9,3,on(t,g(3,5),e));put(nx,300,-40,240,0,-8+sw*8,10,on(t,T[3][1]-.05,e,.35))}
+ say.forEach((e,i)=>put(e,sp[i][0],sp[i][1]+Math.sin(t*3+i*2)*12,60+i*40,4,-10+sw*10,[-5,4,3,-4][i],on(t,g(4,1)+i*.32,T[5][0]-.05,.42)));
+ // Zwei alte Mails wandern in den Chat
+ {const f=(i)=>io(P(t,g(5,8)-.35+i*.2,.6));[m1,m2].forEach((e,i)=>{const p=back(P(t,g(5,[2,4][i])-.1,.5)),m=f(i);put(e,mix([-110,100][i],[-250,0][i],m),mix([-110,200][i],[60,60][i],m),mix([40,150][i],110,m),6,-12+sw*8+(1-p)*(i?140:-140),[-4,3][i],p*mix(1,0,m))});
+  const p=on(t,g(5,8)-.35,T[8][0],.5);put(chat,0,110,0,6,-10+sw*7,-1,p);chat.querySelectorAll('.ch').forEach((x,i)=>x.style.opacity=P(t,g(5,8)+.2+i*.2,.12));typeTo(el(chat,'#l1'),'Das ist mein Stil.',t<g(6,3)?0:P(t,g(6,3),T[6][1]-g(6,3)-.15));typeTo(el(chat,'#l2'),'Schreib die neue Mail genauso.',t<T[7][0]-.1?(t>T[6][1]?0:1e-9):P(t,T[7][0]-.1,1.15));if(t<g(6,3)-.05)el(chat,'#l1').innerHTML='';if(t<T[7][0]-.15)el(chat,'#l2').innerHTML='';
+  const k=kick(t,T[7][1]-.02);put(send,340,330,170-k*60,0,-8+sw*8,0,on(t,g(7,1),T[8][0],.4)*(1-.14*Math.max(0,k)))}
+ {const z=T[9][0],p=on(t,T[8][0],z);put(look,0,95,0,6,-11+sw*7+(1-p)*120,-1.5,p);look.querySelectorAll('.mk').forEach((x,i)=>x.style.background=t>g(8,[5,7,10][i])-.05?['#FFD3BC','#C5DCFF','#BFEBD2'][i]:'#0000');lbs.forEach((e,i)=>put(e,lp[i][0],lp[i][1],180,0,-9+sw*9,[4,-3,3][i],on(t,g(8,[5,7,10][i]),z,.4)))}
+ {const z=T[10][0]+.1,p=on(t,T[9][0],z);put(pv,0,90,0,6,12+sw*7+(1-p)*-120,1.5,p);pv.querySelectorAll('.br').forEach((x,i)=>x.style.width=`calc(${io(P(t,g(9,2)+i*.32-.1,.4))} * (100% + 16px))`);put(sh,320,300,190,0,-9+sw*9,6,on(t,g(9,5)+.45,z,.4))}
+ kl.forEach((e,i)=>put(e,[-150,170,-20][i],[-130,90,310][i],60+i*50,5,-12+sw*9+(1-back(P(t,g(10,[4,5,7][i])-.1,.5)))*160,[-4,4,-2][i],on(t,g(10,[4,5,7][i]),T[11][0])));
+ op.forEach((e,i)=>put(e,[-230,130,-180][i],[-150+Math.sin(t*3)*10,30+Math.sin(t*3+2)*10,200+Math.sin(t*3+4)*10][i],60+i*40,5,-11+sw*9,[-4,3,-3][i],back(P(t,T[11][0]+.05+i*.22,.45))));put(cm,120,370,200,0,-9+sw*8,2,back(P(t,g(11,5)-.05,.45)))
+}
+</script>

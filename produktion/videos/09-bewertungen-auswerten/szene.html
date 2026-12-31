@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Ser;src:url(../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#070B16;font-family:'Inter Display',Inter;color:#fff}
+.bg{position:absolute;inset:0}#dark{background:radial-gradient(760px 760px at 50% 1010px,#1C4FA6 0,#11295c 38%,#070B16 78%)}
+#dark:after,#light:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#ffffff08 0 2px,#0000 2px 90px)}
+#light{background:radial-gradient(900px 900px at 50% 1000px,#fff 0,#DCEBF7 75%)}#light:after{background:repeating-linear-gradient(0deg,#1f6feb14 0 2px,#0000 2px 90px),repeating-linear-gradient(90deg,#1f6feb14 0 2px,#0000 2px 90px)}
+#cv{position:absolute;inset:0}#st{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 1000px}#w{position:absolute;left:540px;top:1010px;transform-style:preserve-3d}
+.o{position:absolute;transform-style:preserve-3d}.o>div{position:absolute;backface-visibility:visible}.f{overflow:hidden}
+#cap,#hd{z-index:5}#cap{position:absolute;left:50px;right:50px;top:300px;height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.l{display:flex;gap:18px;align-items:baseline;white-space:nowrap;font-size:76px;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+.l span{position:relative;display:inline-block}.b{font-weight:800}.s{font-family:Ser;font-weight:400;font-size:1.22em;letter-spacing:-.01em;line-height:.9}.big{font-size:112px}.or{color:var(--o)}
+.l u{position:absolute;left:0;bottom:-4px;height:8px;border-radius:4px;background:#FF7A3D;text-decoration:none}
+#hd{position:absolute;left:0;right:0;top:1540px;text-align:center;font-size:36px;font-weight:600;opacity:.62}
+.doc{padding:46px 48px;color:#13233B;font-size:38px;line-height:1.36;font-weight:500}.doc b{font-weight:800}.doc mark{color:inherit;border-radius:8px;padding:0 6px}
+.lab{font-size:28px;font-weight:700;color:#5C6E86;margin-bottom:14px}</style>
+<div class=bg id=dark></div><div class=bg id=light></div><canvas id=cv width=1080 height=1920></canvas><div id=st><div id=w></div></div><div id=cap></div><div id=hd>@ki.tipps_tricks</div>
+<script src=../../engine/lib3.js></script><script>const EV=t=>{const i=Math.floor(t*30);return D.env[i]||0};
+
+
+const on=(t,a,z,d=.5)=>back(P(t,a-.1,d))*(1-io(P(t,z-.33,.3)));
+const kick=(t,a)=>t>a?Math.exp(-(t-a)*8)*Math.cos((t-a)*20):0;
+const fall=(t,h)=>{const u=Math.max(0,t-h);return[u*u*1500-u*230,u]};
+const ln=(w,c='#D5E0EB',h=22)=>`<i style="display:block;width:${w}%;height:${h}px;border-radius:${h/2}px;background:${c};margin:20px 0"></i>`;
+const AV=c=>`<svg width="100%" height="100%" viewBox="0 0 200 200"><circle cx=100 cy=78 r=38 fill="${c}"/><path d="M30 184a70 58 0 0 1 140 0z" fill="${c}"/></svg>`;
+const KX='<svg width="130" height="130" viewBox="0 0 180 180"><path d="M46 46L134 134M134 46L46 134" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></svg>';
+const typeTo=(e,s,p)=>{const n=Math.round(c(p)*s.length);e.innerHTML=s.slice(0,n)+(p<1?cur:'')};
+
+const pc=[['#FF7A3D','#fff'],['#fff','linear-gradient(160deg,#3B86FF,#1F6FEB)'],['#fff','linear-gradient(160deg,#4FD08A,#1FA563)']],ppl=pc.map((q,i)=>box(250,250,76,48,q[1],['#A9BACD','#0F438F','#0D6138'][i],AV(q[0]))),px=[-290,0,290];
+const DOT='<div style="display:flex;gap:18px">'+'<i style="width:34px;height:34px;border-radius:17px;background:currentColor"></i>'.repeat(3)+'</div>',bub=['o','w','y'].map(k=>tile(DOT,k,240,150,80,'60px 60px 60px 14px',42)),bes=tile('Besser werden','o',740,180,92,54,50);
+const ST='<svg width=130 height=130 viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z" fill="#fff" stroke="#fff" stroke-width=1.4 stroke-linejoin=round /></svg>',star=[...Array(5)].map(()=>tile(ST,'y',170,170,90,46,46));
+const s5=n=>'<div style="font-size:44px;letter-spacing:4px;color:#FFB02E;line-height:1">'+'★'.repeat(n)+'<span style="color:#D5E0EB">'+'★'.repeat(5-n)+'</span></div>';
+const card=(n,w)=>box(620,170,34,26,'#fff','#A9BACD',`<div style="padding:28px 36px">${s5(n)}${ln(w[0])}${ln(w[1])}</div>`),pile=[[5,[92,60]],[3,[80,70]],[4,[96,40]],[5,[70,88]],[2,[90,62]],[4,[84,50]],[5,[96,72]]].map(q=>card(...q));
+const n30=tile('30','o',260,220,160,60,54),nam=box(800,420,48,44,'#fff','#A9BACD',`<div class=doc style="padding:46px 54px;font-size:50px"><div class=lab>Beispiel</div><div style="white-space:nowrap;font-weight:800">Von: <span style="position:relative;display:inline-block">Erika Muster<i id=nb style="position:absolute;left:-8px;top:4px;bottom:4px;width:0;background:#10233A;border-radius:12px"></i></span></div><div style="margin:22px 0 10px">${s5(4)}</div>Gute Arbeit, gern wieder.</div>`);
+const Q=[['Was wird oft gelobt?','g','+'],['Was stört mehrfach?','r','−'],['Was ändere ich jetzt?','o','→']],qs=Q.map(q=>box(860,180,48,40,'#fff','#A9BACD',`<div style="height:180px;padding-left:230px;display:flex;align-items:center;font-weight:800;font-size:58px;letter-spacing:-.025em;color:#13233B;white-space:nowrap">${q[0]}</div>`)),qi=Q.map(q=>tile(q[2],q[1],150,150,120,44,44));
+const late=[...Array(5)].map((_,i)=>box(700,128,34,28,'#fff','#A9BACD',`<div style="height:128px;padding:0 36px;display:flex;align-items:center;gap:28px;font-weight:800;font-size:46px;letter-spacing:-.02em;color:#13233B;white-space:nowrap"><i style="width:30px;height:30px;border-radius:15px;background:#D93A2B"></i>Angebot kam zu spät</div>`)),five=tile('5×','r',250,210,140,60,54),bsp=tile('Beispiel','n',270,84,50,28,24);
+const goal=box(880,480,54,48,'linear-gradient(160deg,#4FD08A,#1FA563)','#0D6138',`${hl}<div style="padding:52px 58px;color:#fff;font-weight:900;font-size:88px;line-height:1.08;letter-spacing:-.03em"><div style="font-size:38px;font-weight:700;letter-spacing:0;margin-bottom:22px">Deine Aufgabe diese Woche</div>Angebote schneller schicken</div>`),one=tile('1.','o',190,190,120,56,48);
+const herz=tile('<svg width=230 height=230 viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2C21 15 12 20.5 12 20.5z" fill="#fff"/></svg>','r',360,360,100,90,66);
+const pos=box(700,680,44,46,'linear-gradient(160deg,#3B86FF,#1F6FEB)','#0F438F',`<div style="padding:54px 56px;color:#fff;font-weight:900;font-size:104px;line-height:1.12;letter-spacing:-.035em"><div style="font-size:36px;font-weight:700;letter-spacing:0;margin-bottom:26px;opacity:.85">Beispiel-Werbung</div><div class=pw>Pünktlich.</div><div class=pw>Sauber.</div><div class=pw>Freundlich.</div></div>`),pst=[0,1,2].map(()=>tile(ST.replace(/130/g,'84'),'y',120,120,60,34,36));
+const fol=box(860,250,56,46,'#10233A','#050B18','<div style="height:250px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:92px;letter-spacing:-.03em">@ki.tipps_tricks</div>'),fb=tile('<span id=fbt>Folgen</span>','o',500,170,90,60,50);
+function init(d){D=d;T=d.T;W=d.W;caps([[0,['n b','s+big+or n'],0],[0,['n n','b+big+U n'],4],[1,['n n n n','b+big+U']],[2,['n n n s+big+or','n b']],[3,['n n n','b+big+or b+big']],[4,['n n n','s+big+or b'],0],[4,['n n b+big+U'],5],[4,['s+big+or b+big'],8],[5,['n','n n n s+big+or']],[6,['n s+big+or','b+big']],[7,['n n n n','n b s+big+or']],[8,['n s+big+or'],0],[8,['b+big n n'],2],[8,['n b n','n b+big+U'],5],[9,['n n n','n n s+big+or']],[10,['n n s+big+or']],[11,['n n n n','n b+big+U n']],[12,['b n n n','b+or n s+big+or']]])}
+function seek(t){frame(t,[[T[4][0],T[5][0]],[T[8][0],T[9][0]],[T[12][0],99]]);
+ ppl.forEach((e,i)=>{const q=io(P(t,T[1][0]-.33,.3));put(e,px[i],110+Math.sin(t*3+i*1.7)*14,i==1?90:0,5,-px[i]*.05+sw*9,0,(1-q)*(1+.05*kick(t,g(0,1))))});
+ bub.forEach((e,i)=>put(e,px[i]+20,-160+Math.sin(t*3+i*1.7)*14,120+(i==1?70:0),0,-8+sw*9,[-5,3,5][i],on(t,g(0,2)+i*.13,T[1][0],.4)));put(bes,0,345,230,0,-9+sw*8,-3,on(t,g(0,6),T[1][0],.45));
+ star.forEach((e,i)=>{const a=T[1][0]+.05+i*.15,p=on(t,a,T[2][0]);put(e,(i-2)*195,70-Math.cos((i-2)*.7)*70+60,80,4,-10+sw*9+(1-back(P(t,a,.5)))*220,(i-2)*5,p*(1+.07*kick(t,g(1,4)+i*.05)))});
+ // Stapel, danach in den Chat der KI
+ pile.forEach((e,i)=>{const a=T[2][0]-.05+i*.13,o=out(P(t,a,.4)),m=io(P(t,T[3][0]-.05,.45)),f=io(P(t,g(4,3)+i*.13,.45)),b=t>T[4][0]-.35;if(t>g(4,8)-.1){put(e,0,0,0,0,0,0,0);return}
+  const X=[-20,25,-10,30,-25,15,0][i],Y=400-i*82;put(e,mix(X,(i%2?1:-1)*(300+i*8),m)*(1-f),mix(mix(Y,-190+i*95,m),110,f)-(1-o)*700,mix(i*10,-140,m)+f*60,mix(8,4,m),-12+sw*8,[-3,2,-2,4,-3,2,-1][i]*(1+m*2),P(t,a,.1)*mix(1,.62,m)*mix(1,.1,f)*(f<1?1:0))});
+ {const p=back(P(t,T[3][0]+.1,.5)),q=io(P(t,g(4,8)-.35,.3)),f=t>g(4,3)&&t<g(4,3)+1.4?Math.sin(t*26)*.025:0,v=back(P(t,T[12][0]+.02,.55));if(t<T[8][0])put(bot,0,90,130,6,-14+sw*10+(1-p)*-240,0,p*(1.15+f)*(1-q));else put(bot,0,-120,0,6,-14+sw*10+(1-v)*-240,0,v*.8)}
+ put(n30,270,-120,300,0,-9+sw*9,8,on(t,g(4,3),g(4,8)-.05,.4));
+ {const p=on(t,g(4,8)-.02,T[5][0]);put(nam,0,100,0,6,-11+sw*7+(1-p)*120,-1.5,p);el(nam,'#nb').style.width=`calc(${io(P(t,g(4,9)-.05,.35))} * (100% + 16px))`}
+ qs.forEach((e,i)=>{const a=[g(5,1),T[6][0],T[7][0]+.05][i],z=T[8][0],p=on(t,a,z),y=-140+i*225,k=kick(t,[g(5,4),g(6,1),g(7,6)][i]);put(e,0,y,i*30,6,-11+sw*7+(1-back(P(t,a-.1,.5)))*(i%2?-120:120),0,p);put(qi[i],-315,y,70+i*30+40*Math.max(0,k),6,-11+sw*7,-6,on(t,a+.12,z,.4)*(1+.15*k))});
+ late.forEach((e,i)=>{const a=g(8,2)+.1+i*.24,p=on(t,a,T[9][0]);put(e,-60+[0,18,-12,14,-6][i],-150+i*140,i*14,6,-11+sw*7+(1-back(P(t,a-.1,.5)))*130,[-1,1,-1.5,1,-1][i],p)});put(five,285,60,230,0,-9+sw*9,8,on(t,g(8,9)-.05,T[9][0],.4)*(1+.1*kick(t,g(8,9)+.25)));put(bsp,-290,-262,120,6,-11+sw*7,-3,on(t,g(8,1),T[9][0],.4));
+ {const p=on(t,T[9][0],T[10][0]);put(goal,0,110,0,6,-11+sw*8+(1-p)*130,-2,p);put(one,-350,-215,190,0,-9+sw*9,-8,on(t,g(9,5)-.1,T[10][0],.4))}
+ {const a=g(10,2)-.1;put(herz,0,90,60,5,-14+sw*10+(1-back(P(t,a-.1,.45)))*-200,-4,on(t,a,T[11][0]+.05,.45)*(1+.05*Math.sin(t*9)))}
+ {const z=T[12][0],p=on(t,T[11][0]+.1,z);put(pos,-40,115,0,6,-12+sw*8+(1-p)*130,-1.5,p);pos.querySelectorAll('.pw').forEach((x,i)=>{x.style.opacity=P(t,g(11,1)+.1+i*.34,.15)});pst.forEach((e,i)=>put(e,325,30+i*130,150,0,-9+sw*9,8,on(t,g(11,1)+.2+i*.34,z,.4)))}
+ {const c1=g(12,6)+.25,k=kick(t,c1);put(fol,0,170,80,7,-11+sw*7,-2,back(P(t,T[12][0]+.3,.5)));put(fb,130,350,190-k*60,5,-10+sw*9,-3,back(P(t,g(12,4),.45))*(1-.12*Math.max(0,k)));el(fb,'#fbt').textContent=t>c1+.05?'Gefolgt ✓':'Folgen'}
+}
+</script>
