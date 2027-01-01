@@ -23,7 +23,7 @@ Alle Befehle im Ordner `produktion/`. Zuerst `./setup.sh`.
 - Instagram und TikTok heißen `@ki.tipps_tricks`, YouTube heißt `@ki.tippsundtricks`.
 - In `szene.html` immer `@ki.tipps_tricks` schreiben. `bau.sh` erzeugt automatisch zusätzlich `...-YouTube.mp4` mit dem YouTube-Namen.
 - Facebook-Seite: „KI Tipps & Tricks“. Sie bekommt die Fassung mit `@ki.tipps_tricks`.
-- In Metricool deshalb drei Posts je Video zum selben Termin: (a) Instagram und TikTok, (b) YouTube mit der YouTube-Fassung, (c) Facebook als Reel. Für Facebook gibt es in Metricool keinen KI-Schalter, deshalb steht im Facebook-Text „(Video und Stimme mit KI erstellt)“.
+- In Metricool vier Posts je Video am selben Tag: Instagram, TikTok, YouTube (YouTube-Fassung) und Facebook (Reel). Uhrzeiten nach `posting-zeiten.md`. Für Facebook lässt sich der KI-Schalter über die Verbindung nicht setzen, deshalb steht im Facebook-Text „(Video und Stimme mit KI erstellt)“.
 - Den Kanalnamen nicht sprechen lassen und nicht in Beschreibungen schreiben, die für beide Fassungen gelten.
 
 ## Bildsprache
