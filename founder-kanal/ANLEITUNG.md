@@ -1,4 +1,7 @@
-# Founder-Kanal: Produktion eines Shorts
+# The Hard Chapter: Produktion eines Shorts
+
+YouTube-Kanal **The Hard Chapter**, `@the-hard-chapter`. Unterzeile: "The part before the success."
+Botschaft: Auch die Größten waren mal klein, wurden abgelehnt und standen kurz vorm Aufgeben. Sie haben weitergemacht.
 
 Getrennt vom KI-Kanal (`../produktion/`). Alle Befehle in diesem Ordner. Zuerst `./setup.sh`.
 
@@ -25,4 +28,4 @@ Getrennt vom KI-Kanal (`../produktion/`). Alle Befehle in diesem Ordner. Zuerst 
 7. `./bau.sh videos/NN-name ../../NN-Name.mp4`.
 
 ## Marke
-`marke/`: Profilbild (800x800), Banner (2560x1440, Text in der sicheren Mitte). Anderer Name: `ban('NAME','UNTERZEILE')` in `marke.html`. Kanalname noch nicht entschieden.
+`marke/`: Profilbild (800x800), Banner (2560x1440, Text in der sicheren Mitte). Anderer Name: `ban('NAME','UNTERZEILE')` in `marke.html`.
