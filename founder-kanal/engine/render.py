@@ -5,7 +5,8 @@ from playwright.sync_api import sync_playwright
 V=os.path.abspath(sys.argv[1]);E=os.path.dirname(os.path.abspath(__file__));TL=json.load(open(V+'/tl.json'));N=TL['N'];m=sys.argv[2]
 H=V+'/_seite.html'
 def page(p):
-    open(H,'w').write(f"<meta charset=utf8><style>@font-face{{font-family:An;src:url(file://{E}/fonts/Anton-Regular.ttf)}}body{{margin:0;background:#000}}canvas{{display:block}}</style><canvas id=k width=1080 height=1920></canvas><script src=tl.js></script><script src=file://{E}/figuren.js></script><script src=szenen.js></script>")
+    R='' if 'window.draw' in open(V+'/szenen.js').read() else f'<script src=file://{E}/rahmen.js></script>'
+    open(H,'w').write(f"<meta charset=utf8><style>@font-face{{font-family:An;src:url(file://{E}/fonts/Anton-Regular.ttf)}}body{{margin:0;background:#000}}canvas{{display:block}}</style><canvas id=k width=1080 height=1920></canvas><script src=tl.js></script><script src=file://{E}/figuren.js></script>{R}<script src=szenen.js></script>")
     ch=next((x for x in('/usr/bin/google-chrome','/usr/bin/chromium') if os.path.exists(x)),None)
     b=p.chromium.launch(args=['--allow-file-access-from-files'],**({'executable_path':ch} if ch else {}));g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('FEHLER',e))
     g.goto('file://'+H);g.wait_for_function('window.ok');return g

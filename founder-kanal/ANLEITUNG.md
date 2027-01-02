@@ -13,7 +13,7 @@ Getrennt vom KI-Kanal (`../produktion/`). Alle Befehle in diesem Ordner. Zuerst 
 
 ## Stil (vom Kanalinhaber am 02.01.2027 freigegeben)
 - Kino-Illustration: Lichtkegel, harter Licht-Schatten-Schnitt im Gesicht, Filmkorn, Vignette. Alles selbst gezeichnet, kein fremdes Material.
-- Figuren: Held (blauer Anzug, rote Krawatte), Investor (`k:'inv'`, Zigarre), Mitarbeiter (`k:'ops'`, Brille).
+- Figuren: Held (blauer Anzug, rote Krawatte), Investor (`k:'inv'`, Zigarre), Mitarbeiter (`k:'ops'`, Brille), dritter Gründer (`k:'co'`, grüner Anzug, Bart), Frau (`k:'frau'`, Dutt).
 - Farben: Blau = Nacht/Spannung, Rot = Rückschlag, Gold = Gewinn, Orange = Aufbruch.
 - Alle 1 bis 3 Sekunden eine neue Einstellung. Schrift: Anton. Wichtiges zwischen y=100 und y=1650.
 - Stimme: ElevenLabs "Alan - Deep YouTube Documentary Narrator" (`ezK7D7tSRUv1olFgpHa0`), Modell `eleven_v4`, 1 Aufnahme, Tempo 1.1.
@@ -22,8 +22,8 @@ Getrennt vom KI-Kanal (`../produktion/`). Alle Befehle in diesem Ordner. Zuerst 
 1. Skript schreiben, Stimme erzeugen, als `stimme.mp3` ablegen (wird nicht ins Repository geladen).
 2. `python3 engine/woerter.py videos/NN-name`, erkannten Text mit dem Skript vergleichen.
 3. `plan.json` nach Vorbild 01 anlegen, dann `python3 engine/plan.py videos/NN-name`. Muss `ok` melden.
-4. `szenen.js` nach Vorbild 01: eine Funktion je Szene `(t,p)`, t = Sekunden seit Szenenbeginn, p = 0 bis 1. Die Hilfen am Dateiende (`lpC`, `pathOf`, `rp`, `window.draw`, Korn, Vignette) übernehmen. Figuren und Requisiten: `engine/figuren.js`.
-5. `sound.py` nach Vorbild 01, Geräusche über `a('szene',sekunde,klang(),lautstärke)`.
+4. `szenen.js` nach Vorbild 02 oder 03: eine Funktion je Szene `(t,p)`, t = Sekunden seit Szenenbeginn, p = 0 bis 1. Kamera, Untertitel, Korn und Vignette kommen aus `engine/rahmen.js` (Folge 01 bringt sie noch selbst mit). Untertitel, die groß im Bild stehen: `OHNE.add('*TEXT*')`. Figuren und Requisiten: `engine/figuren.js`.
+5. `sound.py` nach Vorbild 02, Klänge und Musik aus `engine/klang.py`, Geräusche über `a('szene',sekunde,klang(),lautstärke)`.
 6. `python3 engine/render.py videos/NN-name test`, `kontrolle.jpg` ansehen, Fehler beheben.
 7. `./bau.sh videos/NN-name ../../NN-Name.mp4`.
 

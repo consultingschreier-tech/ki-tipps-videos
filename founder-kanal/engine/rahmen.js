@@ -1,0 +1,21 @@
+// Rahmen: Kamera, gemeinsame Kulissen, Untertitel, Filmkorn, Vignette. Vor szenen.js laden.
+// szenen.js liefert SC={name(t,p){...}} und optional OHNE (Untertitel ausblenden), OHNE_SZ, WEICH (Szenen ohne Schnittblitz).
+const fmt=n=>Math.round(n).toLocaleString('en-US');let Z=1;
+const OHNE=new Set(),OHNE_SZ=new Set(),WEICH=new Set();
+const L=(d,cx=540,cy=800,dy=0)=>{const k=1+(Z-1)*d;g.setTransform(k,0,0,k,cx-cx*k,cy-cy*k+dy*d)};
+const lpC=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),x=h(a),y=h(b);return`rgb(${x.map((v,i)=>Math.round(lp(v,y[i],cl(k)))).join()})`};
+const pathOf=m=>{const q=new Path2D();m.forEach((a,i)=>i?q.lineTo(...a):q.moveTo(...a));q.closePath();return q},rp=(x,y,w,h)=>{const q=new Path2D();q.rect(x,y,w,h);return q};
+function skylineW(t){R(70,160,940,820,LG(0,160,0,980,[[0,'#0c2a3c'],[1,'#3d5a62']]));clip(rp(70,160,940,820),()=>skyline(990,'#081722','#ffc46a',6,200,520));for(const x of[70,380,690,1000])R(x-6,150,12,840,'#050a0e')}
+function officeW(t){skylineW(t)}
+function hs2(t){Z=1+.035*t;sky('#0a141c','#1a3a46','#04090d');L(.5);cone(540,60,120,640,1500,'255,200,120',.8);for(const[x,s,k]of[[170,.62,'inv'],[540,.66,'ops'],[900,.62,'inv']]){const a=eo((t-.9-x/1500)/.5);if(a>0){g.globalAlpha=a;G(x,720+(1-a)*60,s,0,()=>bust({k,t:t+x,mouth:'smile',brow:0,pup:0}));g.globalAlpha=1}}R(-300,-300,1700,2600,'rgba(6,18,26,.28)');L(1.1);const m=eo(t/.7),sh=t>.75?Math.sin((t-.75)*13)*20*Math.exp(-(t-.75)*1.1):0;g.save();g.translate(0,1130+sh);
+ // right arm (investor)
+ G(lp(1500,0,m),0,1,0,()=>{P('M 1250 -150 L 760 -96 L 760 110 L 1250 220 Z','#4a4653');P('M 1250 30 L 760 20 L 760 110 L 1250 220 Z','#1c1a22');rr(706,-92,66,196,14,'#f7ead0');rr(706,20,66,84,14,'#a9a596');el(740,52,11,11,'#d9a548');P('M 720 -74 C 640 -90 560 -86 500 -50 C 450 -20 430 20 440 44 C 452 66 490 56 520 40 L 560 70 C 620 96 680 92 720 84 Z','#c98a63')});
+ G(lp(-1500,0,m),0,1,0,()=>{P('M -170 -150 L 320 -96 L 320 110 L -170 220 Z','#36608c');P('M -170 40 L 320 26 L 320 110 L -170 220 Z','#142c49');rr(308,-92,66,196,14,'#f7ead0');rr(308,20,66,84,14,'#c9c2ae');P('M 360 -78 C 430 -98 500 -96 556 -66 C 600 -42 622 -14 612 6 C 600 22 566 12 540 -6 C 560 30 600 54 640 66 C 660 80 640 102 612 98 C 560 92 480 96 420 90 L 360 86 Z','#f0b27c');for(let i=0;i<3;i++)P(`M ${560+i*6} ${30+i*22} C ${590+i*8} ${40+i*20} ${620+i*4} ${50+i*18} ${640-i*8} ${62+i*14}`,0,'rgba(120,56,34,.55)',5);P('M 400 -84 C 460 -92 510 -84 548 -62',0,'rgba(255,235,200,.6)',8)});g.restore();if(t>.72&&t<1.1)glow(540,1130,620*(1-(t-.72)/.38),'255,214,130',.9);g.setTransform(1,0,0,1,0,0);haze(t);}
+// post
+const GR=[];for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=540;c.height=960;const q=c.getContext('2d'),im=q.createImageData(540,960);let s=k*7919+13;for(let i=0;i<im.data.length;i+=4){s=(s*16807)%2147483647;im.data[i]=im.data[i+1]=im.data[i+2]=s&255;im.data[i+3]=255}q.putImageData(im,0,0);GR.push(c)}
+const VG=document.createElement('canvas');VG.width=1080;VG.height=1920;{const o=g;g=VG.getContext('2d');g.save();g.scale(1,1.7);g.fillStyle=RG(540,480,520,980,[[0,'rgba(3,6,10,0)'],[1,'rgba(3,6,10,.6)']]);g.fillRect(0,0,1080,1130);g.restore();R(0,1300,1080,620,LG(0,1300,0,1920,[[0,'rgba(3,6,10,0)'],[.5,'rgba(3,6,10,.72)'],[1,'rgba(3,6,10,.95)']]));g=o}
+window.draw=F=>{const T=F/30,s=TL.shots.find(x=>F>=x.a&&F<x.b)||TL.shots.at(-1),t=(F-s.a)/30;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';SC[s.n](t,(F-s.a)/(s.b-s.a));g.setTransform(1,0,0,1,0,0);g.drawImage(VG,0,0);
+ const c=TL.caps.find(x=>T>=x[0]-.03&&T<x[1]-.03);if(c&&!OHNE.has(c[2])&&!OHNE_SZ.has(s.n)){const ls=c[2].split('|'),k=cl((T-c[0]+.03)/.12);ls.forEach((l,i)=>{const pt=l.split('*');g.font='98px An';const W=pt.reduce((a,q)=>a+g.measureText(q).width,0);let x=540-W/2;const y=1610+(i-(ls.length-1)/2)*114+(1-k)*16;pt.forEach((q,j)=>{tx(q,x,y,98,j%2?'#ffc24a':'#fff6e6',{a:'left',sc:'rgba(0,0,0,.95)',sb:26,al:.3+.7*k});g.font='98px An';x+=g.measureText(q).width})})}
+ const fl=F-s.a;if(s.a&&fl<4&&!WEICH.has(s.n)){g.fillStyle=`rgba(255,226,180,${[.42,.24,.12,.05][fl]})`;g.fillRect(0,0,1080,1920)}
+ g.globalAlpha=.12;g.globalCompositeOperation='overlay';g.drawImage(GR[F%6],0,0,1080,1920);g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+document.fonts.load('40px An').then(()=>{window.ok=1});

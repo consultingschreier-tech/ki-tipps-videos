@@ -2,8 +2,8 @@
 Stand 02.01.2027. Vor der Produktion jede Zahl noch einmal an der Quelle prüfen.
 
 1. **FedEx** – fertig (`videos/01-fedex`).
-2. **Airbnb** – Cornflakes retten die Firma (2008, 40 $ je Box, rund 30.000 $). https://polsky.uchicago.edu/2021/05/24/fireside-chat-polsky-airbnb-cofounder-nathan-blecharczyk/ | https://fortune.com/2023/04/19/airbnb-ceo-cereal-box-investors-changed-everything-billion-dollar-company/
-3. **Instant-Ramen** – Mit 47 alles verloren, dann ein Schuppen im Garten (Ando, 1957/58). https://www.nissin.com/en_jp/about/founder/
+2. **Airbnb** – fertig (`videos/02-airbnb`). Cornflakes retten die Firma (2008, 40 $ je Box, rund 30.000 $). https://polsky.uchicago.edu/2021/05/24/fireside-chat-polsky-airbnb-cofounder-nathan-blecharczyk/ | https://fortune.com/2023/04/19/airbnb-ceo-cereal-box-investors-changed-everything-billion-dollar-company/
+3. **Instant-Ramen** – fertig (`videos/03-instant-ramen`). Mit 47 alles verloren, dann ein Schuppen im Garten (Ando, 1957/58). https://www.nissin.com/en_jp/about/founder/
 4. **Dyson** – 5.126 Fehlversuche, hohe Schulden, Absagen der großen Hersteller. https://www.dyson.com/james-dyson | https://www.entrepreneur.com/business-news/james-dyson-created-his-mad-vacuum-idea-while-1m-in-debt/495139
 5. **Netflix** – Für 50 Mio. $ Blockbuster angeboten (2000). Darstellung stammt von Mitgründer Randolph. https://builtin.com/articles/netflix-blockbuster-buyout | https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/
 6. **LEGO** – Brände 1924, 1942 und 1960. https://www.lego.com/de-de/history/articles/c-disaster-strikes | https://www.lego.com/es-ar/history/articles/a-godtfred-kirk-christiansen
