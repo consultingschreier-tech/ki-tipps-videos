@@ -1,0 +1,162 @@
+{
+ "tempo": 1.1,
+ "ende": 58.6,
+ "szenen": [
+  [
+   "bet",
+   0.0
+  ],
+  [
+   "a1",
+   6.05
+  ],
+  [
+   "a2",
+   8.29
+  ],
+  [
+   "a3",
+   12.32
+  ],
+  [
+   "a4",
+   14.63
+  ],
+  [
+   "b1",
+   17.31
+  ],
+  [
+   "b2",
+   19.54
+  ],
+  [
+   "b3",
+   21.3
+  ],
+  [
+   "b4",
+   24.27
+  ],
+  [
+   "c1",
+   26.36
+  ],
+  [
+   "c2",
+   28.38
+  ],
+  [
+   "d1",
+   29.52
+  ],
+  [
+   "d2",
+   31.9
+  ],
+  [
+   "flip",
+   33.55
+  ],
+  [
+   "e1",
+   35.97
+  ],
+  [
+   "win",
+   38.9
+  ],
+  [
+   "f1",
+   41.07
+  ],
+  [
+   "f2",
+   42.61
+  ],
+  [
+   "f3",
+   43.63
+  ],
+  [
+   "g1",
+   46.13
+  ],
+  [
+   "g2",
+   48.07
+  ],
+  [
+   "g3",
+   50.01
+  ],
+  [
+   "h1",
+   51.11
+  ],
+  [
+   "i1",
+   54.96
+  ]
+ ],
+ "untertitel": [
+  "A FOUNDER|ONCE BET",
+  "HIS COMPANY'S",
+  "LAST *$5,000*",
+  "AT A",
+  "*BLACKJACK* TABLE",
+  "APRIL 1973",
+  "HIS IDEA?",
+  "DELIVER ANY|PACKAGE",
+  "IN AMERICA",
+  "*OVERNIGHT*",
+  "ON OPENING|NIGHT",
+  "*14 PLANES*",
+  "CARRIED JUST",
+  "*186 PACKAGES*",
+  "THE COMPANY WAS",
+  "*BLEEDING CASH*",
+  "THEN CAME",
+  "THE *FUEL BILL*",
+  "*$24,000*",
+  "DUE *MONDAY*",
+  "IN THE BANK?",
+  "*$5,000*",
+  "HE PITCHED ONE",
+  "LAST INVESTOR",
+  "THEY SAID *NO*",
+  "SO INSTEAD OF",
+  "FLYING HOME",
+  "HE FLEW TO",
+  "*LAS VEGAS*",
+  "AND SAT DOWN AT",
+  "A *BLACKJACK* TABLE",
+  "THAT MONDAY",
+  "HIS HEAD OF|OPERATIONS",
+  "CHECKED THE|ACCOUNT",
+  "*$32,000*",
+  "HOW COULD HE",
+  "RISK *EVERYTHING?*",
+  "HE JUST",
+  "*SHRUGGED*",
+  "WITHOUT FUEL",
+  "THE PLANES",
+  "WEREN'T FLYING|ANYWAY",
+  "THAT BET",
+  "BOUGHT HIM",
+  "*ONE MORE WEEK*",
+  "AND THAT WEEK",
+  "BOUGHT HIM *TIME*",
+  "TO FIND",
+  "*REAL INVESTORS*",
+  "TODAY",
+  "HIS COMPANY MOVES",
+  "AROUND",
+  "*18 MILLION*|PACKAGES A DAY",
+  "YOU KNOW IT AS",
+  "*FEDEX*"
+ ],
+ "korrektur": {
+  "SO INSTEAD OF": 29.5
+ }
+}
